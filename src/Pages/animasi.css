@@ -1,0 +1,67 @@
+@keyframes appear{
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+  to{
+    opacity: 1;
+    scale: 1;
+  }
+
+}
+.block{
+  animation: appear linear;
+  animation-timeline: view() ;
+  animation-range: entry 0% cover 40%;
+}
+
+
+.p1{
+     margin-right: 10px;
+     margin: 30px;
+}
+
+
+
+.A{
+
+ 
+  background-image: radial-gradient(at 20% 50%, hsla(202, 70%, 48%, 0.4) 0px, transparent 50%),
+    radial-gradient(at 80% 80%, hsla(0, 0%, 100%, 0) 0px, transparent 50%);
+}
+
+
+.B{
+
+ 
+	background-image: radial-gradient(at 122.3% 55.5%, hsla(202, 94%, 48%, 0.492) 0px, transparent 50%),
+		radial-gradient(at 81.4% 65.2%, hsl(0, 0%, 12%) 0px, transparent 50%);
+}
+
+
+.space{
+  margin: 20px;
+}
+
+
+/* Initial state (hidden and slightly moved down) */
+.fade-section {
+  opacity: 0;
+  transform: translateY(50px); /* Starts 50px below its final position */
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out; /* Smooth transition */
+  will-change: opacity, transform; /* Performance optimization */
+}
+
+/* State when it becomes visible */
+.fade-section.is-visible {
+  opacity: 1;
+  transform: translateY(0); /* Moves to its final position */
+}
+
+/* Optional: Add some margin for visual separation */
+.fade-section {
+  margin: 50px 0;
+  padding: 20px;
+  background-color: #f4f4f4;
+  border-radius: 5px;
+}

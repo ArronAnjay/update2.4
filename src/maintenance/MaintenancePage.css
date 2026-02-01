@@ -1,0 +1,589 @@
+/* ====== LAYOUT UTAMA ====== */
+.maintenance-fullscreen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: radial-gradient(circle at center, #0a1419, #0d1c24, #142730);
+  color: white;
+  font-family: 'Courier New', monospace;
+  transition: opacity 2s ease;
+  position: relative;
+  overflow: hidden;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.maintenance-page {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', sans-serif;
+  transition: all 0.5s ease;
+  position: relative;
+  overflow: hidden;
+  padding: 1rem;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.fade-out {
+  opacity: 0;
+}
+
+/* ====== KONTEN ====== */
+.content {
+  text-align: center;
+  animation: fadeInUp 1s ease-out;
+  max-width: 800px;
+  padding: 2rem;
+  background: rgba(10, 20, 30, 0.4);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 150, 200, 0.1);
+}
+
+.glow-text {
+  font-size: 3rem;
+  color: #0099cc; /* Biru lebih gelap & minimal */
+  text-shadow: 0 0 6px rgba(0, 153, 204, 0.5); /* Glow dikurangi */
+  margin-bottom: 1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.subtext {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+  color: #b0c4d4; /* Biru-abu yang lebih lembut */
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ====== TOMBOL ====== */
+.whatsapp-button,
+.contact-btn {
+  display: inline-block;
+  margin: 10px;
+  padding: 12px 24px;
+  background-color: #1e6fa3; /* Biru lebih gelap */
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: 'Courier New', monospace;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.contact-btn {
+  background-color: #155d87; /* Biru lebih gelap */
+}
+
+.whatsapp-button:hover,
+.contact-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 100, 150, 0.3); /* Glow biru gelap minimal */
+}
+
+/* ====== COUNTDOWN ====== */
+.countdown-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+  gap: 10px;
+  min-height: 100px;
+  align-items: center;
+}
+
+.flip-container {
+  display: inline-block;
+  perspective: 800px; /* Dikurangi dari 1000px */
+}
+
+.flip-digit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 90px;
+  font-size: 2.8rem;
+  font-weight: bold;
+  background: #0a1820; /* Biru lebih gelap */
+  color: #0099cc; /* Biru lebih gelap */
+  border-radius: 10px;
+  text-align: center;
+  line-height: 90px;
+  margin: 0 5px;
+  box-shadow: 
+    0 0 8px rgba(0, 153, 204, 0.4), /* Glow dikurangi */
+    inset 0 0 8px rgba(0, 153, 204, 0.1);
+  transition: transform 0.6s ease-in-out;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Courier New', monospace;
+  border: 1px solid rgba(0, 153, 204, 0.2);
+}
+
+.flip-digit::before {
+  content: attr(data-value);
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flip-digit.animate {
+  transform: rotateX(180deg);
+}
+
+/* Separator antara jam:menit:detik */
+.countdown-separator {
+  color: #0077a3; /* Biru lebih gelap */
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin: 0 5px;
+  line-height: 90px;
+  text-shadow: 0 0 4px rgba(0, 119, 163, 0.3); /* Glow minimal */
+  opacity: 0.7;
+}
+
+/* ====== ANIMASI ====== */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* ====== THEME TOGGLE ====== */
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(10, 30, 50, 0.7); /* Biru gelap transparan */
+  border: 1px solid rgba(0, 153, 204, 0.3);
+  color: #66c2ff; /* Biru terang untuk kontras */
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.theme-toggle:hover {
+  background: rgba(0, 100, 150, 0.4);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 100, 150, 0.2);
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+  .glow-text {
+    font-size: 2.2rem;
+  }
+  
+  .subtext {
+    font-size: 1rem;
+    padding: 0 1rem;
+  }
+  
+  .countdown-wrapper {
+    gap: 5px;
+    margin: 1.5rem 0;
+  }
+  
+  .flip-digit {
+    width: 60px;
+    height: 80px;
+    font-size: 2.2rem;
+    line-height: 80px;
+    box-shadow: 0 0 6px rgba(0, 153, 204, 0.3);
+  }
+  
+  .countdown-separator {
+    font-size: 2rem;
+    line-height: 80px;
+  }
+}
+
+@media (max-width: 600px) {
+  .glow-text {
+    font-size: 1.8rem;
+  }
+  
+  .content {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+  
+  .countdown-wrapper {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  
+  .flip-digit {
+    width: 50px;
+    height: 70px;
+    font-size: 2rem;
+    line-height: 70px;
+    margin: 0 3px;
+  }
+  
+  .countdown-separator {
+    font-size: 1.8rem;
+    line-height: 70px;
+    margin: 0 3px;
+  }
+  
+  .whatsapp-button,
+  .contact-btn {
+    padding: 10px 18px;
+    font-size: 0.9rem;
+    margin: 6px;
+  }
+  
+  .theme-toggle {
+    top: 15px;
+    right: 15px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .glow-text {
+    font-size: 1.5rem;
+  }
+  
+  .flip-digit {
+    width: 45px;
+    height: 60px;
+    font-size: 1.8rem;
+    line-height: 60px;
+  }
+  
+  .countdown-separator {
+    font-size: 1.5rem;
+    line-height: 60px;
+  }
+}
+
+/* ====== FALLBACK untuk NaN ====== */
+.flip-digit:empty,
+.flip-digit:contains("NaN") {
+  visibility: hidden;
+}
+
+.flip-digit:empty::after,
+.flip-digit:contains("NaN")::after {
+  content: "00";
+  visibility: visible;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a1820;
+  color: #0099cc;
+  border-radius: 10px;
+  font-size: 2.8rem;
+  font-weight: bold;
+}
+
+/* ====== SELAMAT DATANG ANIMATION ====== */
+.welcome-container {
+  text-align: center;
+  animation: welcomeZoom 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  max-width: 600px;
+  padding: 2rem;
+}
+
+.welcome-title {
+  font-size: 3.5rem;
+  color: #4ecdc4;
+  margin-bottom: 1rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px rgba(78, 205, 196, 0.5);
+  background: linear-gradient(135deg, #4ecdc4, #44a08d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.welcome-subtitle {
+  font-size: 1.3rem;
+  color: #b0c4d4;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.welcome-actions {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.enter-button {
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #4ecdc4, #44a08d);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Courier New', monospace;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 4px 20px rgba(78, 205, 196, 0.3);
+}
+
+.enter-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(78, 205, 196, 0.5);
+  background: linear-gradient(135deg, #44a08d, #4ecdc4);
+}
+
+/* Animation for welcome message */
+@keyframes welcomeZoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(-10deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.05) rotate(5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-100vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Confetti effect */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: #4ecdc4;
+  top: -10px;
+  opacity: 0;
+  z-index: 9999;
+}
+
+/* Progress bar animation */
+.progress-bar {
+  width: 0%;
+  height: 4px;
+  background: linear-gradient(90deg, #4ecdc4, #44a08d);
+  border-radius: 2px;
+  margin: 20px auto;
+  animation: progressFill 0.5s ease-out forwards;
+}
+
+@keyframes progressFill {
+  to {
+    width: 100%;
+  }
+}
+
+/* Transition between countdown and welcome */
+.countdown-exit {
+  animation: fadeOutUp 0.8s ease-out forwards;
+}
+
+@keyframes fadeOutUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+
+/* ====== COUNTDOWN DENGAN HARI ====== */
+.countdown-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+  gap: 5px;
+  min-height: 100px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 8px;
+}
+
+.countdown-label {
+  font-size: 0.9rem;
+  color: #88a0b5;
+  margin-top: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: 'Courier New', monospace;
+}
+
+.flip-container {
+  display: inline-block;
+  perspective: 800px;
+}
+
+.flip-digit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 85px;
+  font-size: 2.5rem;
+  font-weight: bold;
+  background: #0a1820;
+  color: #0099cc;
+  border-radius: 10px;
+  text-align: center;
+  line-height: 85px;
+  margin: 0 3px;
+  box-shadow: 
+    0 0 8px rgba(0, 153, 204, 0.4),
+    inset 0 0 8px rgba(0, 153, 204, 0.1);
+  transition: transform 0.6s ease-in-out;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Courier New', monospace;
+  border: 1px solid rgba(0, 153, 204, 0.2);
+}
+
+.flip-digit.animate {
+  transform: rotateX(180deg);
+}
+
+.countdown-separator {
+  color: #0077a3;
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0 5px;
+  line-height: 85px;
+  text-shadow: 0 0 4px rgba(0, 119, 163, 0.3);
+  opacity: 0.7;
+  align-self: flex-end;
+  margin-bottom: 30px;
+}
+
+/* Responsive untuk countdown dengan hari */
+@media (max-width: 768px) {
+  .countdown-wrapper {
+    gap: 3px;
+  }
+  
+  .countdown-item {
+    margin: 0 5px;
+  }
+  
+  .flip-digit {
+    width: 55px;
+    height: 70px;
+    font-size: 2rem;
+    line-height: 70px;
+  }
+  
+  .countdown-label {
+    font-size: 0.8rem;
+    margin-top: 6px;
+  }
+  
+  .countdown-separator {
+    font-size: 1.8rem;
+    line-height: 70px;
+    margin-bottom: 25px;
+  }
+}
+
+@media (max-width: 600px) {
+  .countdown-wrapper {
+    gap: 2px;
+  }
+  
+  .flip-digit {
+    width: 45px;
+    height: 60px;
+    font-size: 1.7rem;
+    line-height: 60px;
+  }
+  
+  .countdown-label {
+    font-size: 0.7rem;
+    margin-top: 5px;
+  }
+  
+  .countdown-separator {
+    font-size: 1.5rem;
+    line-height: 60px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .countdown-wrapper {
+    justify-content: space-around;
+  }
+  
+  .countdown-item {
+    margin: 0 3px;
+  }
+  
+  .flip-digit {
+    width: 40px;
+    height: 55px;
+    font-size: 1.5rem;
+    line-height: 55px;
+  }
+  
+  .countdown-separator {
+    display: none; /* Sembunyikan separator di mobile kecil */
+  }
+}

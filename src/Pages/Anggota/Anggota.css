@@ -1,0 +1,200 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+
+.t1{
+    color: white;
+}
+
+.t2{
+    color:white;
+}
+
+.t3{
+    color:white;
+}
+
+.t4{
+    color: white;
+    text-shadow: 0px 3px 3px rgba(255, 255, 255, 0.2);
+}
+
+.base1{
+     background-color: rgba(255, 255, 255, 0.15);
+}
+
+@keyframes appear{
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+  to{
+    opacity: 1;
+    scale: 1;
+  }
+
+}
+.block{
+  animation: appear linear;
+  animation-timeline: view() ;
+  animation-range: entry 0% cover 40%;
+}
+
+
+.base2 {
+    background: rgba(255, 255, 255, 0.15); /* Semi-transparent background */
+    backdrop-filter: blur(10px); /* The key property for the frosted look */
+    -webkit-backdrop-filter: blur(10px); /* Vendor prefix for compatibility */
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Subtle white border */
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
+    padding: 20px;
+    color: white;
+}
+
+
+:root {
+  --primary-color: #3094e6;
+  --secondary-color: #218ee7;
+  --tertiary-color: #157ddf;
+  --quaternary-color: #18fff3;
+  --quinary-color: #ff775c;
+  --senary-color: #ff4359;
+  --septenary-color: #76ffb0;
+  --bg: #4b39c6;
+  --bg1: #158cdb;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #1e1e1e;
+  overflow-x: hidden;
+  font-family: "Poppins", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #e5e7eb;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: rgb(67, 66, 66);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(31.6px);
+  -webkit-backdrop-filter: blur(11.6px);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #888;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #555;
+}
+
+/* Added mesh gradient background effect */
+#Mesh1 {
+  width: 100%;
+  position: fixed;
+  background-image: radial-gradient(at 20% 50%, hsla(202, 70%, 48%, 0.4) 0px, transparent 50%),
+    radial-gradient(at 80% 80%, hsla(202, 94%, 48%, 0.3) 0px, transparent 50%);
+  background-repeat: no-repeat;
+  z-index: 0;
+  height: 100vh;
+  pointer-events: none;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+
+.test1{
+    background-color: white;
+}
+
+
+@keyframes fade-inout {
+  0%{ opacity: 1;}
+  100%{ opacity: 0;}
+}
+/* support for opera */
+@-o-keyframes fade-inout{
+  0%{ opacity: 1;}
+  100%{ opacity: 0;}
+}
+/* support for mozila */
+@-moz-keyframes fade-inout{
+  0%{ opacity: 1;}
+  100%{ opacity: 0;}
+}
+/* support for safari and chrome */
+@-webkit-keyframes fade-inout{
+  0%{ opacity: 1;}
+  100%{ opacity: 0;}
+}
+.fade-in-fade-out {
+   -webkit-animation: fade-inout 5s infinite alternate;
+   -moz-animation: fade-inout 5s infinite alternate;
+   -o-animation: fade-inout 5s infinite alternate;
+    animation: fade-inout 5s infinite alternate;
+}
+
+
+
+.o {
+	width: 100%;
+	position: absolute;
+	background-image: radial-gradient(at -66% 56.8%, hsl(202, 63%, 47%) 0px, transparent 50%);
+	background-repeat: no-repeat, no-repeat;
+	z-index: -999;
+  border: 10px solid;
+  border-color: white
+  ;
+}
+
+.o{
+	height: 600px;
+	top: 110%;
+	left: 0;
+}
+
+
+/* Initial state (hidden and slightly moved down) */
+.fade-section {
+  opacity: 0;
+  transform: translateY(50px); /* Starts 50px below its final position */
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out; /* Smooth transition */
+  will-change: opacity, transform; /* Performance optimization */
+}
+
+/* State when it becomes visible */
+.fade-section.is-visible {
+  opacity: 1;
+  transform: translateY(0); /* Moves to its final position */
+}
+
+/* Optional: Add some margin for visual separation */
+.fade-section {
+  margin: 50px 0;
+  padding: 20px;
+  background-color: #f4f4f4;
+  border-radius: 5px;
+}
